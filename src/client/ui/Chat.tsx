@@ -642,7 +642,7 @@ function TypePanel({ roster, myId, say }: { roster: RosterEntry[]; myId: number 
         className="field min-w-0 flex-1 !py-1.5 text-base"
         value={text}
         maxLength={MAX_CHAT_LENGTH}
-        placeholder="Say something…"
+        placeholder="Say something (chat is logged)"
         aria-label="Chat message"
         enterKeyHint="send"
         autoComplete="off"

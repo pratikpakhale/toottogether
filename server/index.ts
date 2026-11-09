@@ -433,6 +433,7 @@ class Room {
     if (!player) return
     const line: ChatLine = { id, name: player.name, seat: player.seat, text }
     this.chat = [...this.chat, line].slice(-CHAT_HISTORY)
+    log('chat', { room: this.code, player: id, name: player.name, bot: this.bots?.has(id) ?? false, text })
     this.broadcast({ type: 'chat', lines: [line] })
   }
 

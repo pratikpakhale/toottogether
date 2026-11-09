@@ -10,7 +10,7 @@ Three sources, all read-only. Every timestamp is UTC.
 | Source | What it knows | How to get it |
 | --- | --- | --- |
 | **PostHog** (project in `.env.local`) | Every page visit and what players did in the page: who, where from, device, rivers started/finished/quit, online errors, survey answers. | `$PH "<HogQL>"`, or `$PH --jsonl "<HogQL>" > /tmp/x.jsonl` for jq or DuckDB. |
-| **Server event log** (journald on each region's box) | What the game servers saw: every socket, room, join, refusal, close code, run start/finish, every death with its position on the river, and minute stats. | `scripts/logs.sh [IN\|US\|all] [--since T] [--until T] > /tmp/server.jsonl` |
+| **Server event log** (journald on each region's box) | What the game servers saw: every socket, room, join, refusal, close code, run start/finish, every death with its position on the river, every chat line (`chat`: room, player, name, bot, text; from 2026-11-09), and minute stats. | `scripts/logs.sh [IN\|US\|all] [--since T] [--until T] > /tmp/server.jsonl` |
 | **Caddy access log** (each box) | Every request that reached the box, including ones the game server never answered (502s), and each WebSocket's lifetime. | `scripts/logs.sh … --caddy > /tmp/caddy.jsonl` |
 
 ```bash
